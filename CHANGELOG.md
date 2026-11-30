@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 26.14.0 (linux-amd64, linux-arm64)
+- 24.23.0 (linux-amd64, linux-arm64)
+
 ## [5.9.2] - 2026-11-19
 
 ### Changed
