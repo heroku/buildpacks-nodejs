@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.9.3] - 2026-12-01
+
 ### Added
 
 - 26.14.0 (linux-amd64, linux-arm64)
@@ -510,7 +512,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dropped provides for `node`, `npm`, `pnpm`, `yarn`, `node_modules`, and `node_build_scripts`. ([#1169](https://github.com/heroku/buildpacks-nodejs/pull/1169))
 - Requires `heroku/nodejs` if `package.json`, `index.js`, or `server.js` is detected. ([#1169](https://github.com/heroku/buildpacks-nodejs/pull/1169))
 
-[unreleased]: https://github.com/heroku/buildpacks-nodejs/compare/v5.9.2...HEAD
+[unreleased]: https://github.com/heroku/buildpacks-nodejs/compare/v5.9.3...HEAD
+[5.9.3]: https://github.com/heroku/buildpacks-nodejs/compare/v5.9.2...v5.9.3
 [5.9.2]: https://github.com/heroku/buildpacks-nodejs/compare/v5.9.1...v5.9.2
 [5.9.1]: https://github.com/heroku/buildpacks-nodejs/compare/v5.9.0...v5.9.1
 [5.9.0]: https://github.com/heroku/buildpacks-nodejs/compare/v5.8.5...v5.9.0
