@@ -4,7 +4,8 @@ source: crates/test_support/src/lib.rs
 ===> ANALYZING
 Image with name "<image-name>" not found
 ===> DETECTING
-heroku/nodejs <buildpack-version>
+heroku/nodejs        <buildpack-version>
+test/print-build-env 0.0.0
 ===> RESTORING
 <restoring-output>
 ===> BUILDING
@@ -28,11 +29,6 @@ heroku/nodejs <buildpack-version>
   - Linking `yarn` to vendored `yarnPath`
   - Successfully configured `yarn@4.0.0`
 - Setting up yarn dependency cache
-  - Running `yarn config set enableGlobalCache false`
-
-      ➤ YN0000: Successfully set enableGlobalCache to false
-
-  - Done (<time_elapsed>)
   - Yarn zero-install detected. Skipping dependency cache.
 - Installing dependencies
   - Running `yarn install --immutable --inline-builds --immutable-cache`
@@ -65,6 +61,9 @@ heroku/nodejs <buildpack-version>
 - Removing non-deterministic build artifacts before export
   - Nothing to cleanup
 - Done (finished in <time_elapsed>)
+HEROKU_AVAILABLE_PARALLELISM=<number>
+PATH=/workspace/node_modules/.bin:/layers/heroku_nodejs/yarn_vendored/bin:/layers/heroku_nodejs/dist/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+YARN_ENABLE_GLOBAL_CACHE=false
 ===> EXPORTING
 Adding layer 'heroku/nodejs:available_parallelism'
 Adding layer 'heroku/nodejs:dist'

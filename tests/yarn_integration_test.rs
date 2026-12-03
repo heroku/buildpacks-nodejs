@@ -3,7 +3,7 @@
 
 use indoc::indoc;
 use libcnb::data::buildpack_id;
-use libcnb_test::{BuildpackReference, assert_contains};
+use libcnb_test::{BuildpackReference, assert_contains, assert_not_contains};
 use std::os::unix::fs::PermissionsExt;
 use test_support::{
     add_build_script, assert_web_response, create_build_snapshot, custom_buildpack,
@@ -19,10 +19,13 @@ fn yarn_install() {
         |_| {},
         |ctx| {
             create_build_snapshot(&ctx.pack_stdout).assert();
+            let launch_env = ctx.run_shell_command("env").stdout;
             assert_contains!(
-                ctx.run_shell_command("env").stdout,
+                launch_env,
                 "PATH=/workspace/node_modules/.bin:/layers/heroku_nodejs/yarn/bin:/layers/heroku_nodejs/dist/bin"
             );
+            // Yarn is only configured for the build
+            assert_not_contains!(launch_env, "YARN_");
         },
         &[
             BuildpackReference::WorkspaceBuildpack(buildpack_id!("heroku/nodejs")),
@@ -34,10 +37,18 @@ fn yarn_install() {
 #[test]
 #[ignore = "integration test"]
 fn yarn_1_typescript() {
-    nodejs_integration_test("./fixtures/yarn-1-typescript", |ctx| {
-        create_build_snapshot(&ctx.pack_stdout).assert();
-        assert_web_response(&ctx, "yarn-1-typescript");
-    });
+    integration_test_with_config(
+        "./fixtures/yarn-1-typescript",
+        |_| {},
+        |ctx| {
+            create_build_snapshot(&ctx.pack_stdout).assert();
+            assert_web_response(&ctx, "yarn-1-typescript");
+        },
+        &[
+            BuildpackReference::WorkspaceBuildpack(buildpack_id!("heroku/nodejs")),
+            print_build_env_buildpack(),
+        ],
+    );
 }
 
 #[test]
@@ -82,13 +93,22 @@ fn yarn_4_pnp_nonzero() {
     nodejs_integration_test("./fixtures/yarn-4-pnp-nonzero", |ctx| {
         create_build_snapshot(&ctx.pack_stdout).assert();
         assert_web_response(&ctx, "yarn-4-pnp-nonzero");
+        // The buildpack configures Yarn with env vars, so the app's config is left unmodified
+        assert_eq!(
+            ctx.run_shell_command("cat /workspace/.yarnrc.yml").stdout,
+            indoc! {"
+                nodeLinker: pnp
+
+                yarnPath: .yarn/releases/yarn-4.0.0.cjs
+            "}
+        );
     });
 }
 
 #[test]
 #[ignore = "integration test"]
 fn yarn_4_modules_zero() {
-    nodejs_integration_test_with_config(
+    integration_test_with_config(
         "./fixtures/yarn-4-modules-zero",
         |config| {
             config.app_dir_preprocessor(|app_dir| {
@@ -106,6 +126,10 @@ fn yarn_4_modules_zero() {
             create_build_snapshot(&ctx.pack_stdout).assert();
             assert_web_response(&ctx, "yarn-4-modules-zero");
         },
+        &[
+            BuildpackReference::WorkspaceBuildpack(buildpack_id!("heroku/nodejs")),
+            print_build_env_buildpack(),
+        ],
     );
 }
 

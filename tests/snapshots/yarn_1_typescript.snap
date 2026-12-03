@@ -4,7 +4,8 @@ source: crates/test_support/src/lib.rs
 ===> ANALYZING
 Image with name "<image-name>" not found
 ===> DETECTING
-heroku/nodejs <buildpack-version>
+heroku/nodejs        <buildpack-version>
+test/print-build-env 0.0.0
 ===> RESTORING
 <restoring-output>
 ===> BUILDING
@@ -30,13 +31,7 @@ heroku/nodejs <buildpack-version>
   - Extracting ... (<time_elapsed>)
   - Successfully installed `yarn@1.22.22`
 - Setting up yarn dependency cache
-  - Running `yarn config set cache-folder /layers/heroku_nodejs/yarn_cache`
-
-      yarn config v1.22.22
-      success Set "cache-folder" to "/layers/heroku_nodejs/yarn_cache".
-      Done in <time_elapsed>.
-
-  - Done (<time_elapsed>)
+  - Creating yarn dependency cache
 - Installing dependencies
   - Running `yarn install "--production=false" --frozen-lockfile`
 
@@ -71,6 +66,9 @@ heroku/nodejs <buildpack-version>
 - Removing non-deterministic build artifacts before export
   - Nothing to cleanup
 - Done (finished in <time_elapsed>)
+HEROKU_AVAILABLE_PARALLELISM=<number>
+PATH=/workspace/node_modules/.bin:/layers/heroku_nodejs/yarn/bin:/layers/heroku_nodejs/dist/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+YARN_CACHE_FOLDER=/layers/heroku_nodejs/yarn_cache
 ===> EXPORTING
 Adding layer 'heroku/nodejs:available_parallelism'
 Adding layer 'heroku/nodejs:dist'
