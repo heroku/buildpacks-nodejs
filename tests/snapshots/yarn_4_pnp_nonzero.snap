@@ -28,6 +28,7 @@ heroku/nodejs <buildpack-version>
   - Linking `yarn` to vendored `yarnPath`
   - Successfully configured `yarn@4.0.0`
 - Setting up yarn dependency cache
+  - Creating yarn dependency cache
 - Installing dependencies
   - Running `yarn install --immutable --inline-builds`
 

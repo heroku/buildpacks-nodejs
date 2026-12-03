@@ -31,6 +31,7 @@ test/skip-build-scripts 0.0.0
   - Extracting ... (<time_elapsed>)
   - Successfully installed `yarn@4.2.2`
 - Setting up yarn dependency cache
+  - Creating yarn dependency cache
 - Installing dependencies
   - Running `yarn install --immutable --inline-builds`
 

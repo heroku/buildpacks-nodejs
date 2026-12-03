@@ -30,6 +30,7 @@ heroku/nodejs <buildpack-version>
   - Extracting ... (<time_elapsed>)
   - Successfully installed `yarn@2.4.2`
 - Setting up yarn dependency cache
+  - Creating yarn dependency cache
 - Installing dependencies
   - Running `yarn install --immutable --inline-builds`
 

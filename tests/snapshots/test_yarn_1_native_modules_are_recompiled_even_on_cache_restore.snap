@@ -30,6 +30,7 @@ heroku/nodejs <buildpack-version>
   - Extracting ... (<time_elapsed>)
   - Successfully installed `yarn@1.22.22`
 - Setting up yarn dependency cache
+  - Creating yarn dependency cache
 - Installing dependencies
   - Running `yarn install "--production=false" --frozen-lockfile`
 

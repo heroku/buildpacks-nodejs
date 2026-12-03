@@ -478,6 +478,8 @@ fn create_cache_directory(
         LayerState::Empty { cause } => {
             if let EmptyLayerCause::RestoredLayerAction { .. } = cause {
                 print::sub_bullet("Clearing yarn dependency cache");
+            } else {
+                print::sub_bullet("Creating yarn dependency cache");
             }
             None
         }
