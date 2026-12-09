@@ -22,3 +22,6 @@ sequoia-net = "0.32"
 sha2 = "0.11.0"
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

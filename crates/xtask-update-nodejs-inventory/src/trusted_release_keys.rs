@@ -78,7 +78,7 @@ impl VerificationHelper for NodeReleaseKeys {
     }
 
     fn check(&mut self, structure: MessageStructure) -> sequoia_openpgp::Result<()> {
-        for layer in structure.into_iter() {
+        for layer in structure {
             match layer {
                 MessageLayer::SignatureGroup { results } => {
                     for result in results {
@@ -88,13 +88,16 @@ impl VerificationHelper for NodeReleaseKeys {
                                     "Warning: accepting a signature from an expired Node.js release key (the signature is still cryptographically valid): {e}"
                                 );
                             } else {
-                                panic!("Signature error: {e}")
+                                return Err(sequoia_openpgp::Error::BadSignature(format!(
+                                    "Signature error: {e}"
+                                ))
+                                .into());
                             }
                         }
                     }
                 }
                 MessageLayer::Compression { .. } => (),
-                _ => unreachable!(),
+                MessageLayer::Encryption { .. } => unreachable!(),
             }
         }
         Ok(())
@@ -144,10 +147,10 @@ mod tests {
     // signature over `payload`. This mirrors the real Node.js scenario where a release signer's key
     // has lapsed but they keep signing new releases with it.
     fn expired_key_detached_signature(payload: &[u8]) -> (Cert, Vec<u8>) {
-        let created = SystemTime::now() - Duration::from_secs(60 * 60 * 24);
+        let created = SystemTime::now() - Duration::from_hours(24);
         let cert = CertBuilder::new()
             .set_creation_time(created)
-            .set_validity_period(Duration::from_secs(60 * 60 * 23))
+            .set_validity_period(Duration::from_hours(23))
             .set_primary_key_flags(KeyFlags::empty().set_signing())
             .generate()
             .expect("should generate a certificate")
@@ -199,11 +202,12 @@ mod tests {
     // A tampered payload must still be rejected even when the signing key is expired — the expired
     // key exception must not become a way to accept unverified content.
     #[test]
-    #[should_panic(expected = "Signature error")]
     fn rejects_tampered_payload_from_expired_key() {
         let payload = b"deadbeef  node-v99.0.0-linux-x64.tar.gz\n";
         let (cert, signature) = expired_key_detached_signature(payload);
         let tampered = b"ba5eba11  node-v99.0.0-linux-x64.tar.gz\n";
-        let _ = verify(&cert, &signature, tampered);
+        let error = verify(&cert, &signature, tampered)
+            .expect_err("tampered payload from an expired key is rejected");
+        assert!(format!("{error:#}").contains("Signature error"));
     }
 }

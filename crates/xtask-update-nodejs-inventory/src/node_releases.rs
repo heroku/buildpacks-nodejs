@@ -153,7 +153,7 @@ async fn get_release_checksums(
     standard_policy.accept_hash(HashAlgorithm::SHA1);
 
     let mut verifier = DetachedVerifierBuilder::from_file(shasums_sig)
-        .unwrap()
+        .expect("Failed to read SHASUMS signature")
         .with_policy(&standard_policy, None, node_release_keys.clone())
         .expect("Failed to create Verifier");
 
@@ -202,12 +202,11 @@ async fn download_file(url: impl IntoUrl + std::fmt::Display + Clone) -> PathBuf
         .await
         .unwrap_or_else(|_| panic!("failed to download from {url}"));
 
-    if !response.status().is_success() {
-        panic!(
-            "Non-successful response code ({}) from {url}",
-            response.status()
-        );
-    }
+    assert!(
+        response.status().is_success(),
+        "Non-successful response code ({}) from {url}",
+        response.status()
+    );
 
     let response_data = response
         .bytes()

@@ -58,8 +58,8 @@ async fn main() {
     eprintln!("Configuration:");
     eprintln!("  Inventory path: {}", inventory_path.display());
     eprintln!("  Changelog path: {}", changelog_path.display());
-    eprintln!("  Platforms: {:?}", platforms);
-    eprintln!("  Format: {:?}", format);
+    eprintln!("  Platforms: {platforms:?}");
+    eprintln!("  Format: {format:?}");
 
     eprintln!("Importing trusted release keys...");
     let node_release_keys = trusted_release_keys::import().await;
@@ -104,7 +104,11 @@ impl SupportedNodeReleasePlatform {
     }
 
     pub(crate) fn os(&self) -> Os {
-        Os::Linux
+        match self {
+            SupportedNodeReleasePlatform::LinuxX64 | SupportedNodeReleasePlatform::LinuxArm64 => {
+                Os::Linux
+            }
+        }
     }
 
     pub(crate) fn arch(&self) -> Arch {
