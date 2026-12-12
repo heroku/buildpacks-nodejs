@@ -1,0 +1,20 @@
+name: Check Changelog (keep_a_changelog_file preview)
+
+on:
+  pull_request:
+    types: [opened, reopened, labeled, unlabeled, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  check-changelog:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate changelog
+        uses: heroku/keep_a_changelog_file@728215d94b58dcfa72a50975af4466d8d1cb1477 # new_parser_and_actions
+        with:
+          changelog_files: CHANGELOG.md
+          validate_unreleased: ${{ !contains(github.event.pull_request.labels.*.name, 'skip changelog') }}
